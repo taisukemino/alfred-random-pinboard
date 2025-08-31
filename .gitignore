@@ -16,5 +16,3 @@ __pycache__/
 .AppleDouble
 .LSOverride
 
-# Alfred workflow cache
-*.alfredworkflow
