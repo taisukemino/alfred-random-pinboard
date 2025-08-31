@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.random-pinboard.workflow</string>
+	<key>category</key>
+	<string>Productivity</string>
+	<key>connections</key>
+	<dict>
+		<key>F1E2D3C4-B5A6-9788-1234-567890ABCDEF</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>A1B2C3D4-E5F6-7890-ABCD-EF1234567890</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+			</dict>
+		</array>
+		<key>A1B2C3D4-E5F6-7890-ABCD-EF1234567890</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>B2C3D4E5-F6G7-8901-BCDE-F23456789012</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>Taisuke Mino</string>
+	<key>description</key>
+	<string>Randomly select and open bookmarks from your Pinboard account</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Random Pinboard</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>keyword</key>
+				<string>pinboard</string>
+				<key>subtext</key>
+				<string>Random bookmark from your Pinboard collection</string>
+				<key>text</key>
+				<string>Random Pinboard Bookmark</string>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>F1E2D3C4-B5A6-9788-1234-567890ABCDEF</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>python3 random_pinboard.py "{query}"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>A1B2C3D4-E5F6-7890-ABCD-EF1234567890</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>browser</key>
+				<string></string>
+				<key>spaces</key>
+				<string></string>
+				<key>url</key>
+				<string>{query}</string>
+				<key>utf8</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.openurl</string>
+			<key>uid</key>
+			<string>B2C3D4E5-F6G7-8901-BCDE-F23456789012</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>## Random Pinboard Workflow
+
+Randomly select and open bookmarks from your Pinboard account.
+
+### Setup
+1. Get your Pinboard API token from: https://pinboard.in/settings/password
+2. Configure the workflow environment variable:
+   - Right-click the workflow → "Configure Workflow Environment Variables"
+   - Add: PINBOARD_TOKEN = username:NNNNNN (your API token from settings)
+
+### Usage
+- `pinboard` - Random from all bookmarks
+- `pinboard tagname` - Random from bookmarks with specific tag
+
+### Features
+- Smart caching (5 minutes, respects Pinboard API limits)
+- Tag-based filtering
+- Error logging
+- Fetches all your bookmarks for maximum variety
+
+### API Rate Limits
+- Pinboard allows posts/all once every 5 minutes
+- Cached results prevent API rate limit issues
+- Check ~/.alfred_random_pinboard.log for errors
+
+### Troubleshooting
+- Verify your API token is correct (username:NNNNNN format)
+- Check ~/.alfred_random_pinboard.log for detailed errors
+- API token can be regenerated on Pinboard settings page</string>
+	<key>uidata</key>
+	<dict>
+		<key>F1E2D3C4-B5A6-9788-1234-567890ABCDEF</key>
+		<dict>
+			<key>xpos</key>
+			<integer>40</integer>
+			<key>ypos</key>
+			<integer>40</integer>
+		</dict>
+		<key>A1B2C3D4-E5F6-7890-ABCD-EF1234567890</key>
+		<dict>
+			<key>xpos</key>
+			<integer>240</integer>
+			<key>ypos</key>
+			<integer>40</integer>
+		</dict>
+		<key>B2C3D4E5-F6G7-8901-BCDE-F23456789012</key>
+		<dict>
+			<key>xpos</key>
+			<integer>440</integer>
+			<key>ypos</key>
+			<integer>40</integer>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>Get your API token from https://pinboard.in/settings/password</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Your Pinboard API token (format: username:NNNNNN)</string>
+			<key>label</key>
+			<string>Pinboard Token</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>PINBOARD_TOKEN</string>
+		</dict>
+	</array>
+	<key>version</key>
+	<string>1.0.0</string>
+	<key>webaddress</key>
+	<string>https://github.com</string>
+</dict>
+</plist>
